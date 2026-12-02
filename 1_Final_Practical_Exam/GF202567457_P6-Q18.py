@@ -45,10 +45,10 @@ def fetch_data():
             raise KeyError("'hourly' missing in API response")
         print("[INFO] Live data fetched from Open-Meteo API.")
         return payload, "LIVE API"
-    except requests.exceptions.RequestException as err:   # timeout, connection, HTTP
-        print(f"[WARNING] API unreachable ({type(err).__name__}). Using fallback JSON.")
     except (json.JSONDecodeError, KeyError) as err:       # corrupt / unexpected response
         print(f"[WARNING] Bad API response ({err}). Using fallback JSON.")
+    except requests.exceptions.RequestException as err:   # timeout, connection, HTTP
+        print(f"[WARNING] API unreachable ({type(err).__name__}). Using fallback JSON.")
     return FALLBACK_JSON, "FALLBACK JSON"
 
 
